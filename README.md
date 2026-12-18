@@ -12,6 +12,17 @@ provides integration for NodeRED.
 The configuration node used to set the server URL and the API-Key used to
 authenticate the client on both MQTT and in API:s.
 
+### Selecting a function
+
+`lynx-in`, `lynx-out`, `lynx-get-status` and `lynx-get-meta` list the functions
+of the selected installation. Two fields above the list narrow it down:
+
+- **Device** shows only the functions linked to one device (`meta.device_id`).
+  A function does not have to belong to a device; functions without a device,
+  or linked to a device that no longer exists, are listed under "No device".
+- **Search** filters on function name, type, ID, device name and topics. Every
+  word must match.
+
 ### Lynx-in
 
 The node let users select a function and one of the topics specified for that

@@ -279,6 +279,18 @@ module.exports = function (RED) {
     });
   });
 
+  // Used by the editor to filter the function list by device.
+  RED.httpAdmin.get('/lynx/devices/:installation_id', RED.auth.needsPermission('lynx_server.read'), function (req, res) {
+    const cli = new lynx.LynxClient(req.query.url, req.query.apiKey)
+
+    cli.getDevices(req.params.installation_id).then(json => {
+      res.json(json)
+    }).catch((e) => {
+      RED.log.warn('lynx: failed to list devices: ' + e.message)
+      res.status(502).json({ error: e.message })
+    })
+  })
+
   RED.httpAdmin.get('/lynx/notification/outputs/:installation_id',RED.auth.needsPermission('lynx_server.read'), function (req, res){
     const baseURL = req.query.url
     const apiKey = req.query.apiKey
