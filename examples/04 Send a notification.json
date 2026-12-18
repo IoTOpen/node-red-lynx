@@ -1,0 +1,52 @@
+[
+    {
+        "id": "b7a1c0de00000401",
+        "type": "comment",
+        "name": "Send a notification through Lynx",
+        "info": "Select your Lynx server, installation and notification output in **lynx-notification**. The node's editor can also create the output and its message in Lynx.\n\nThe whole `msg` object is sent to Lynx and is available as `payload` in the message template, so the value below is `payload.payload.value` there.\n\nThe Lynx nodes refer to the *IoT Open Lynx* server node from example 01. If you import this example on its own, select or add a Lynx server in each Lynx node.",
+        "x": 180,
+        "y": 40,
+        "wires": [],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000402",
+        "type": "inject",
+        "name": "Test value",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"value\":42}",
+        "payloadType": "json",
+        "x": 120,
+        "y": 100,
+        "wires": [
+            [
+                "b7a1c0de00000403"
+            ]
+        ],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000403",
+        "type": "lynx-notification",
+        "server": "b7a1c0de00000001",
+        "installation_id": 0,
+        "output_id": 0,
+        "output_name": "",
+        "message_id": 0,
+        "executor_id": 0,
+        "label": "Notify",
+        "x": 310,
+        "y": 100,
+        "wires": [],
+        "z": "b7a1c0de000000f0"
+    }
+]

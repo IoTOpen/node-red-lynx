@@ -39,7 +39,6 @@
     }
   },
   "dependencies": {
-    "@babel/runtime": "^7.20.7",
     "@iotopen/node-lynx": "^2.1.0",
     "mqtt": "^5.18.0"
   },

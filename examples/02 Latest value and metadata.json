@@ -1,0 +1,132 @@
+[
+    {
+        "id": "b7a1c0de00000201",
+        "type": "comment",
+        "name": "Read the latest value and a function's metadata",
+        "info": "Select your Lynx server, installation, device and function in each Lynx node.\n\n* **Top row:** the inject node asks **lynx-get-status** for the latest stored value of a function. The answer replaces `msg.payload` (`value`, `timestamp`, `msg`); the old payload is kept in `msg.original_payload`.\n* **Bottom row:** **lynx-get-meta** with *Settings from flow* adds `msg.meta` for the function the preceding **lynx-in** received a value from.\n\nThe Lynx nodes refer to the *IoT Open Lynx* server node from example 01. If you import this example on its own, select or add a Lynx server in each Lynx node.",
+        "x": 210,
+        "y": 40,
+        "wires": [],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000202",
+        "type": "inject",
+        "name": "Ask",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 100,
+        "wires": [
+            [
+                "b7a1c0de00000203"
+            ]
+        ],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000203",
+        "type": "lynx-get-status",
+        "server": "b7a1c0de00000001",
+        "installation_id": 0,
+        "function_id": 0,
+        "function_name": "",
+        "topic": "",
+        "topic_type": "",
+        "client_id": 0,
+        "label": "Latest value",
+        "x": 290,
+        "y": 100,
+        "wires": [
+            [
+                "b7a1c0de00000204"
+            ]
+        ],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000204",
+        "type": "debug",
+        "name": "Latest value",
+        "x": 490,
+        "y": 100,
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "wires": [],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000205",
+        "type": "lynx-in",
+        "server": "b7a1c0de00000001",
+        "installation_id": 0,
+        "function_id": 0,
+        "function_name": "",
+        "topic": "",
+        "topic_type": "",
+        "client_id": 0,
+        "label": "Any function",
+        "use_meta_filter": false,
+        "filter": [],
+        "x": 120,
+        "y": 180,
+        "wires": [
+            [
+                "b7a1c0de00000206"
+            ]
+        ],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000206",
+        "type": "lynx-get-meta",
+        "use_msg": true,
+        "server": "",
+        "installation_id": 0,
+        "function_id": 0,
+        "client_id": 0,
+        "function_name": "",
+        "label": "Add metadata",
+        "x": 310,
+        "y": 180,
+        "wires": [
+            [
+                "b7a1c0de00000207"
+            ]
+        ],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000207",
+        "type": "debug",
+        "name": "Value with metadata",
+        "x": 520,
+        "y": 180,
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "wires": [],
+        "z": "b7a1c0de000000f0"
+    }
+]

@@ -1,0 +1,126 @@
+[
+    {
+        "id": "b7a1c0de00000101",
+        "type": "comment",
+        "name": "Turn on a light on motion",
+        "info": "Select your Lynx server, installation, device and function in each Lynx node.\n\n* **lynx-in** receives the motion sensor's value (`msg.payload.value`).\n* **switch** only lets motion through (here value 1; some sensors use 255).\n* **trigger** sends 255 at once and 0 two minutes after the last motion.\n* **lynx-out** publishes the value to the light switch. Pick the switch's *write* topic.\n\nIn the lynx-server node, paste an API key that has access to the installation.",
+        "x": 170,
+        "y": 40,
+        "wires": [],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000102",
+        "type": "lynx-in",
+        "server": "b7a1c0de00000001",
+        "installation_id": 0,
+        "function_id": 0,
+        "function_name": "",
+        "topic": "",
+        "topic_type": "",
+        "client_id": 0,
+        "label": "Motion sensor",
+        "use_meta_filter": false,
+        "filter": [],
+        "x": 130,
+        "y": 100,
+        "wires": [
+            [
+                "b7a1c0de00000103",
+                "b7a1c0de00000106"
+            ]
+        ],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000103",
+        "type": "switch",
+        "name": "Motion?",
+        "property": "payload.value",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 320,
+        "y": 100,
+        "wires": [
+            [
+                "b7a1c0de00000104"
+            ]
+        ],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000104",
+        "type": "trigger",
+        "name": "On, off after 2 min",
+        "op1": "255",
+        "op2": "0",
+        "op1type": "num",
+        "op2type": "num",
+        "duration": "2",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "min",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 520,
+        "y": 100,
+        "wires": [
+            [
+                "b7a1c0de00000105"
+            ]
+        ],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000105",
+        "type": "lynx-out",
+        "server": "b7a1c0de00000001",
+        "installation_id": 0,
+        "function_id": 0,
+        "function_name": "",
+        "topic": "",
+        "topic_type": "",
+        "client_id": 0,
+        "label": "Light switch",
+        "x": 720,
+        "y": 100,
+        "wires": [],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000106",
+        "type": "debug",
+        "name": "Sensor value",
+        "x": 330,
+        "y": 160,
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "wires": [],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000001",
+        "type": "lynx-server",
+        "name": "IoT Open Lynx",
+        "url": "https://lynx.iotopen.se",
+        "broker_url": "lynx.iotopen.se",
+        "api_key": ""
+    }
+]

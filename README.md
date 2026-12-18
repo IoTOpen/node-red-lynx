@@ -64,6 +64,20 @@ Implementation for editing and sending notifications in the IoT Open Lynx
 platform.
 See [Lynx documentation](https://lynx.iotopen.se/tech/docs/notifications/).
 
+## Examples
+
+Example flows are included and can be imported in Node-RED from the menu,
+*Import* → *Examples* → `@iotopen/node-red-contrib-lynx`:
+
+1. Read and control a function (`lynx-in`, `lynx-out`)
+2. Latest value and metadata (`lynx-get-status`, `lynx-get-meta`)
+3. Functions by metadata (`lynx-in` with a meta filter)
+4. Send a notification (`lynx-notification`)
+
+Example 1 contains a `lynx-server` node without an API key; the other examples
+use that server node. Add your API key and select installation and function in
+each Lynx node before deploying.
+
 ## Running
 
 ### With `master` branch in NodeRED

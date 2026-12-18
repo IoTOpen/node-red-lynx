@@ -1,0 +1,83 @@
+[
+    {
+        "id": "b7a1c0de00000301",
+        "type": "comment",
+        "name": "Receive values from all functions that match a metadata filter",
+        "info": "Check *Use Meta Filter* in **lynx-in** and list `key = value` pairs. Every function whose metadata matches all pairs is subscribed on its `topic_read`, and functions added or changed later are picked up automatically.\n\nThe example filters on `unit = °C`; change it to a metadata key and value used in your installation. The editor lists the functions that match.\n\nEach message has `msg.function` (the whole function, including `meta`) and `msg.function_id`.\n\nThe Lynx nodes refer to the *IoT Open Lynx* server node from example 01. If you import this example on its own, select or add a Lynx server in each Lynx node.",
+        "x": 250,
+        "y": 40,
+        "wires": [],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000302",
+        "type": "lynx-in",
+        "server": "b7a1c0de00000001",
+        "installation_id": 0,
+        "function_id": 0,
+        "function_name": "",
+        "topic": "",
+        "topic_type": "",
+        "client_id": 0,
+        "label": "All °C functions",
+        "use_meta_filter": true,
+        "filter": [
+            {
+                "key": "unit",
+                "value": "°C"
+            }
+        ],
+        "x": 140,
+        "y": 100,
+        "wires": [
+            [
+                "b7a1c0de00000303"
+            ]
+        ],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000303",
+        "type": "change",
+        "name": "Name and value",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"name\": function.meta.name, \"value\": payload.value}",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 100,
+        "wires": [
+            [
+                "b7a1c0de00000304"
+            ]
+        ],
+        "z": "b7a1c0de000000f0"
+    },
+    {
+        "id": "b7a1c0de00000304",
+        "type": "debug",
+        "name": "Values",
+        "x": 520,
+        "y": 100,
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "wires": [],
+        "z": "b7a1c0de000000f0"
+    }
+]
