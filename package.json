@@ -1,6 +1,6 @@
 {
   "name": "@iotopen/node-red-contrib-lynx",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "NodeRED integration for IoT Open Lynx",
   "scripts": {
     "build": "babel nodes/ --out-dir lib && cp nodes/*.html lib/",
@@ -39,7 +39,6 @@
     }
   },
   "dependencies": {
-    "@babel/runtime": "^7.20.7",
     "@iotopen/node-lynx": "^2.1.0",
     "mqtt": "^5.18.0"
   },
