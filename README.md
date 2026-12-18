@@ -5,6 +5,11 @@
 Lynx is a general purpose IoT Platform with a lot of integrations. This package
 provides integration for NodeRED.
 
+## Requirements
+
+- Node-RED 3.0 or later
+- Node.js 20.19 or later
+
 ## Provided Nodes
 
 ### Lynx Server

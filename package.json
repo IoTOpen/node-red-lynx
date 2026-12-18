@@ -25,9 +25,10 @@
   },
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=22.9.0"
+    "node": ">=20.19.0"
   },
   "node-red": {
+    "version": ">=3.0.0",
     "nodes": {
       "lynx-server": "./lib/lynx-server.js",
       "lynx-in": "./lib/lynx-in.js",
