@@ -3,8 +3,9 @@
   "version": "1.6.0",
   "description": "NodeRED integration for IoT Open Lynx",
   "scripts": {
-    "prepare": "babel nodes/ --out-dir lib && cp nodes/*.html lib/",
-    "debug": "babel nodes/ --out-dir lib && cp nodes/*.html lib/ && node-red",
+    "build": "babel nodes/ --out-dir lib && cp nodes/*.html lib/",
+    "prepack": "npm run build",
+    "debug": "npm run build && node-red",
     "start": "node-red",
     "test": "standard"
   },
@@ -24,9 +25,10 @@
   },
   "license": "Apache-2.0",
   "engines": {
-    "node": ">=22.9.0"
+    "node": ">=20.19.0"
   },
   "node-red": {
+    "version": ">=3.0.0",
     "nodes": {
       "lynx-server": "./lib/lynx-server.js",
       "lynx-in": "./lib/lynx-in.js",
@@ -39,7 +41,7 @@
   "dependencies": {
     "@babel/runtime": "^7.20.7",
     "@iotopen/node-lynx": "^2.1.0",
-    "mqtt": "^4.2.8"
+    "mqtt": "^5.18.0"
   },
   "devDependencies": {
     "@babel/cli": "^7.20.7",

@@ -5,6 +5,11 @@
 Lynx is a general purpose IoT Platform with a lot of integrations. This package
 provides integration for NodeRED.
 
+## Requirements
+
+- Node-RED 3.0 or later
+- Node.js 20.19 or later
+
 ## Provided Nodes
 
 ### Lynx Server
@@ -67,8 +72,12 @@ Using NPM:s `link` feature it is possible to run NodeRED with this plugin from
 the source folder.
 
 1. Run `npm install`
-2. Run `npm link`
-3. Navigate to NodeRED config folder, on linux this is usually `~/.node-red`
-4. In that folder, install plugin with
+2. Run `npm run build` (compiles `nodes/` into `lib/`; repeat after each change)
+3. Run `npm link`
+4. Navigate to NodeRED config folder, on linux this is usually `~/.node-red`
+5. In that folder, install plugin with
    link `npm link @iotopen/node-red-contrib-lynx`
-5. Start/Restart NodeRED
+6. Start/Restart NodeRED
+
+`npm pack` and `npm publish` run the build automatically (`prepack`), so the
+published package always contains `lib/`.
